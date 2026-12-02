@@ -1,4 +1,4 @@
-package com.example.shalatku
+package com.example.shalatku.ui.screen
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
@@ -15,6 +15,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.example.shalatku.Prayer
+import com.example.shalatku.PrayerTimesSection
+import com.example.shalatku.PrayerTimesUiState
+import com.example.shalatku.samplePrayers
 
 @Composable
 fun HomeScreen(
