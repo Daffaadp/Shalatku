@@ -15,7 +15,13 @@ data class SalatKuUiState(
     val roundSize: Int = 33,
 
     val prayerTimes: PrayerTimesUiState =
-        PrayerTimesUiState.Success(samplePrayers)
+        PrayerTimesUiState.Success(samplePrayers),
+
+    val isLoading: Boolean = false,
+
+    val errorMessage: String? = null,
+
+    val reminder: String? = null,
 
 ) {
 

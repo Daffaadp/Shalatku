@@ -115,6 +115,12 @@ fun ShalatkuApp(
                     onSelectDay = viewModel::selectDay,
                     prayerTimes = uiState.prayerTimes,
                     onRefreshPrayerTimes = viewModel::loadPrayerTimes,
+                    isLoading = uiState.isLoading,
+                    errorMessage = uiState.errorMessage,
+                    reminder = uiState.reminder,
+                    onLoad = { viewModel.loadPrayers(shouldFail = false) },
+                    onLoadWithError = { viewModel.loadPrayers(shouldFail = true) },
+                    onCancel = viewModel::cancelLoading,
                     modifier = Modifier
                 )
             }

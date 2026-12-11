@@ -7,7 +7,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.Button
 import androidx.compose.material3.Card
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -27,20 +29,63 @@ fun HomeScreen(
     onSelectDay: (Int) -> Unit,
     prayerTimes: PrayerTimesUiState,
     onRefreshPrayerTimes: () -> Unit,
+    isLoading: Boolean = false,
+    errorMessage: String? = null,
+    reminder: String? = null,
+    onLoad: () -> Unit = {},
+    onLoadWithError: () -> Unit = {},
+    onCancel: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
-
     LazyColumn(
         modifier = modifier,
         contentPadding = PaddingValues(16.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
-
         item {
             Text(
                 text = "Shalatku",
                 style = MaterialTheme.typography.headlineMedium
             )
+        }
+
+        item {
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                modifier = Modifier.padding(vertical = 4.dp)
+            ) {
+                Button(onClick = onLoad) { Text("Load") }
+                Button(onClick = onLoadWithError) { Text("Load (fail)") }
+                Button(onClick = onCancel) { Text("Cancel") }
+            }
+        }
+
+        if (isLoading) {
+            item {
+                CircularProgressIndicator(
+                    modifier = Modifier.padding(vertical = 8.dp)
+                )
+            }
+        }
+
+        errorMessage?.let { msg ->
+            item {
+                Text(
+                    text = "Error: $msg",
+                    color = MaterialTheme.colorScheme.error,
+                    style = MaterialTheme.typography.bodyMedium
+                )
+            }
+        }
+
+        reminder?.let { r ->
+            item {
+                Text(
+                    text = r,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.primary
+                )
+            }
         }
 
         item {
@@ -70,7 +115,6 @@ fun PrayerCard(prayer: Prayer) {
             .fillMaxWidth()
             .padding(vertical = 4.dp)
     ) {
-
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -78,7 +122,6 @@ fun PrayerCard(prayer: Prayer) {
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
-
             Text(
                 text = prayer.name,
                 style = MaterialTheme.typography.titleMedium
@@ -99,7 +142,6 @@ fun HomeScreenPreview() {
         prayers = samplePrayers,
         selectedDay = 0,
         onSelectDay = {},
-
         prayerTimes = PrayerTimesUiState.Success(samplePrayers),
         onRefreshPrayerTimes = {}
     )
