@@ -23,6 +23,10 @@ data class SalatKuUiState(
 
     val reminder: String? = null,
 
+    val reminderId: Int = 1,
+
+    val qiblaDirection: Double? = null,
+
 ) {
 
     val doneCount: Int
